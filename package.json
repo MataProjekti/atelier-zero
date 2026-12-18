@@ -1,0 +1,43 @@
+{
+  "name": "atelier-zero",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ATELIER ZERO — luxury architectural design studio and commerce platform",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "build:packages": "npm run build -w @atelier-zero/shared-types && npm run build -w @atelier-zero/shared-validation",
+    "prisma:generate": "npm run prisma:generate -w @atelier-zero/api",
+    "build:api": "npm run build -w @atelier-zero/api",
+    "build:web": "npm run build -w @atelier-zero/web",
+    "build": "npm run build:packages && npm run prisma:generate && npm run build:api && npm run build:web",
+    "dev": "concurrently -k -n api,web -c blue,green \"npm run dev -w @atelier-zero/api\" \"npm run dev -w @atelier-zero/web\"",
+    "dev:api": "npm run dev -w @atelier-zero/api",
+    "dev:web": "npm run dev -w @atelier-zero/web",
+    "local:db": "node scripts/local-postgres.mjs",
+    "db:push": "npm run db:push -w @atelier-zero/api",
+    "db:seed": "npm run db:seed -w @atelier-zero/api",
+    "setup:local": "npm run build:packages && npm run prisma:generate && npm run db:push && npm run db:seed",
+    "models:build": "node scripts/build-models.mjs",
+    "test": "npm run test -w @atelier-zero/shared-validation",
+    "test:api": "npm run test -w @atelier-zero/api",
+    "test:e2e": "playwright test",
+    "typecheck": "npm run typecheck -w @atelier-zero/shared-types && npm run typecheck -w @atelier-zero/shared-validation && npm run typecheck -w @atelier-zero/api && npm run typecheck -w @atelier-zero/web"
+  },
+  "devDependencies": {
+    "@gltf-transform/extensions": "^4.5.1",
+    "@gltf-transform/functions": "^4.5.1",
+    "@playwright/test": "1.66.0",
+    "concurrently": "^9.2.1",
+    "embedded-postgres": "18.7.0-beta.19",
+    "meshoptimizer": "^1.3.0",
+    "tsx": "^4.23.16",
+    "typescript": "^5.7.3",
+    "vitest": "^4.1.12"
+  },
+  "engines": {
+    "node": ">=20.9.0"
+  }
+}

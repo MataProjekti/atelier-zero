@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1500" role="img" aria-label="Axis Mirror — circular mirror in a slim brushed steel frame">
+  <defs>
+    <linearGradient id="wall" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f3f0e8"/>
+      <stop offset="0.55" stop-color="#e6e0d4"/>
+      <stop offset="1" stop-color="#cfc7b8"/>
+    </linearGradient>
+    <linearGradient id="lightwash" x1="0.2" y1="0" x2="0.9" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.55"/>
+      <stop offset="0.6" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="frame" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f0f1f3"/>
+      <stop offset="0.25" stop-color="#b9bdc3"/>
+      <stop offset="0.5" stop-color="#e4e6e9"/>
+      <stop offset="0.75" stop-color="#8f949b"/>
+      <stop offset="1" stop-color="#cfd2d6"/>
+    </linearGradient>
+    <radialGradient id="glass" cx="0.38" cy="0.32" r="0.85">
+      <stop offset="0" stop-color="#fbfcfd"/>
+      <stop offset="0.35" stop-color="#dfe6ea"/>
+      <stop offset="0.72" stop-color="#aab8c0"/>
+      <stop offset="1" stop-color="#7e8d97"/>
+    </radialGradient>
+    <linearGradient id="reflect" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.85"/>
+      <stop offset="0.45" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="26"/>
+    </filter>
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer><feFuncA type="linear" slope="0.06"/></feComponentTransfer>
+    </filter>
+  </defs>
+
+  <!-- Wall -->
+  <rect width="1200" height="1500" fill="url(#wall)"/>
+  <ellipse cx="860" cy="200" rx="640" ry="520" fill="url(#lightwash)"/>
+  <rect x="0" y="1235" width="1200" height="265" fill="#b9b0a0" opacity="0.55"/>
+  <rect x="0" y="1235" width="1200" height="6" fill="#8d8474" opacity="0.35"/>
+
+  <!-- Cast shadow -->
+  <ellipse cx="660" cy="700" rx="330" ry="340" fill="#3c352c" opacity="0.22" filter="url(#soft)"/>
+
+  <!-- Mirror -->
+  <circle cx="600" cy="650" r="352" fill="url(#frame)"/>
+  <circle cx="600" cy="650" r="352" fill="none" stroke="#6e7378" stroke-opacity="0.45" stroke-width="2"/>
+  <circle cx="600" cy="650" r="338" fill="#868c92"/>
+  <circle cx="600" cy="650" r="331" fill="url(#glass)"/>
+
+  <!-- Reflections -->
+  <path d="M600 319 A331 331 0 0 0 302 790 L440 760 A190 190 0 0 1 600 460 Z" fill="url(#reflect)" opacity="0.7"/>
+  <path d="M862 852 A331 331 0 0 1 640 974 A300 300 0 0 0 890 800 Z" fill="#ffffff" opacity="0.28"/>
+  <ellipse cx="520" cy="505" rx="108" ry="62" fill="#ffffff" opacity="0.5" filter="url(#soft)"/>
+
+  <!-- Frame speculars -->
+  <path d="M300 520 A352 352 0 0 1 600 298" fill="none" stroke="#ffffff" stroke-opacity="0.75" stroke-width="3" stroke-linecap="round"/>
+  <path d="M876 790 A352 352 0 0 1 690 992" fill="none" stroke="#5c6167" stroke-opacity="0.4" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Hanging cord -->
+  <line x1="600" y1="0" x2="600" y2="296" stroke="#8c9096" stroke-width="3" stroke-opacity="0.6"/>
+  <rect x="586" y="276" width="28" height="40" rx="4" fill="url(#frame)"/>
+
+  <!-- Caption -->
+  <g font-family="Manrope, Helvetica, Arial, sans-serif" fill="#111214">
+    <text x="64" y="1380" font-size="15" font-weight="700" letter-spacing="4.5" opacity="0.75">ATELIER ZERO</text>
+    <text x="64" y="1424" font-size="38" font-weight="500" letter-spacing="-1.6">Axis Mirror</text>
+    <text x="1136" y="1380" font-size="13" font-weight="600" letter-spacing="4" text-anchor="end" opacity="0.55">OBJECTS · N°07</text>
+    <text x="1136" y="1424" font-size="14" letter-spacing="3" text-anchor="end" opacity="0.55">Ø 90 CM · BRUSHED STEEL</text>
+  </g>
+
+  <rect width="1200" height="1500" filter="url(#grain)" opacity="0.6"/>
+</svg>
